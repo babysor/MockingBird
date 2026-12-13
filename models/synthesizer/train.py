@@ -74,7 +74,7 @@ def train(run_id: str, syn_dir: str, models_dir: str, save_every: int,
         loaded_shape = torch.load(str(weights_fpath), map_location=device)["model_state"]["encoder.embedding.weight"].shape
         if num_chars != loaded_shape[0]:
             print("WARNING: you are using compatible mode due to wrong sympols length, please modify varible _characters in `utils\symbols.py`")
-            num_chars != loaded_shape[0]
+            num_chars = loaded_shape[0]
                 # Try to scan config file
         model_config_fpaths = list(weights_fpath.parent.rglob("*.json"))
         if len(model_config_fpaths)>0 and model_config_fpaths[0].exists():
